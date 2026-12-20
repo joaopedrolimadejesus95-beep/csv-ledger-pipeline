@@ -1,0 +1,6 @@
+id,description,value,type
+1,Client A Payment,2500.00,CREDIT
+2,Cloud Server,120.50,DEBIT
+3,Consulting,800.00,CREDIT
+4,Broken Line,invalid_value,DEBIT
+5,Domain Purchase,45.00,DEBIT
