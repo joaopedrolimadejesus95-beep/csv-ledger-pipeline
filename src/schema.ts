@@ -8,7 +8,7 @@ export const TransactionalSchema = z.object({
     .max(255, "Description must be at most 255 characters"),
   value: z.coerce.number().positive("The value must be a positive number"),
   type: z.enum(["CREDIT", "DEBIT"], {
-    errorMap: () => ({ message: "Invalid type. Must be CREDIT or DEBIT." }),
+    error: "Invalid type. Must be CREDIT or DEBIT.",
   }),
 });
 

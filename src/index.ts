@@ -1,12 +1,10 @@
-import * as fs from "fs/promises";
 import * as path from "path";
 import { processCsvContent } from "./processor";
+import { LocalStorageProvider, StorageProvider } from "./storage";
 
-async function main() {
-  const filePath = path.join(__dirname, "../data/transacoes.csv");
-
+async function runPipeline(storage: StorageProvider, filePath: string) {
   console.log("Starting file read...");
-  const rawContent = await fs.readFile(filePath, "utf-8");
+  const rawContent = await storage.readFile(filePath);
 
   const result = processCsvContent(rawContent);
 
@@ -20,6 +18,13 @@ async function main() {
     console.log(`\nErrors found (${result.errors.length}) - Would go to DLQ in AWS:`);
     console.table(result.errors);
   }
+}
+
+async function main() {
+  const storage = new LocalStorageProvider();
+  const filePath = path.join(__dirname, "../data/transacoes.csv");
+
+  await runPipeline(storage, filePath);
 }
 
 main().catch(console.error);
