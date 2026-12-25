@@ -6,6 +6,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1197.0",
+    "@aws-sdk/client-sqs": "^3.1197.0",
     "zod": "^4.6.7"
   }
 }
