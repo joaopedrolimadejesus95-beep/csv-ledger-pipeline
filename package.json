@@ -5,6 +5,7 @@
     "typescript": "^7.1.2"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1197.0",
     "zod": "^4.6.7"
   }
 }
